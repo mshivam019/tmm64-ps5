@@ -14,12 +14,35 @@ This pinned 2Ship 5.0.1 port supports NTSC-US assets and runs in **English**. It
 
 For Ocarina's English/German configuration, use the companion [SoH settings guide](https://github.com/mshivam019/oot64-ps5/blob/main/docs/SETTINGS.md).
 
+## Find and back up your saves
+
+Settings → General shows the **Config folder** in use. Saves, settings and
+`2ship2harkinian.json` are all in that folder. There are two possibilities:
+
+| Config folder shown | Where it is over FTP |
+| --- | --- |
+| `/app0/UserData` | `UserData/` inside the installed `PPSA99621` folder, next to `eboot.bin`. |
+| `/download0` | `/mnt/sandbox/PPSA99621_000/download0/`, **only while the game is running**. |
+
+The game uses `/download0` when your loader or store mounts the app read-only.
+The PS5 keeps that storage in one file, `/user/download/PPSA99621/download0.dat`, so
+browsing the installed folder shows no saves.
+
+To back up from `/download0`: start the game, open the sandbox path above with an
+FTP client and copy everything to your computer. The number after the underscore
+can differ; pick the folder starting with `PPSA99621`. To restore, start the game,
+stay on the title screen, copy the files back, then close the game from the PS5
+home screen and start it again. Restoring this way has not been tested on a console,
+so keep your backup until you have checked the result.
+
+Deleting the game's data, or `download0.dat`, deletes these saves.
+
 ## Find the active configuration
 
 Settings → General displays the **Config folder**. The filename is `2ship2harkinian.json`:
 
 - Writable title folder: `/app0/UserData/2ship2harkinian.json`, normally accessed by FTP as `/mnt/ext1/etaHEN/games/PPSA99621/UserData/2ship2harkinian.json`.
-- Otherwise: `/download0/2ship2harkinian.json` in this title's save sandbox. Your FTP server's mounted sandbox path can differ; use the game's displayed folder and your existing sandbox workflow.
+- Otherwise: `/download0/2ship2harkinian.json` in this title's save sandbox. See [Find and back up your saves](#find-and-back-up-your-saves).
 
 A JSON beside `eboot.bin` is not the active configuration. Close the game before downloading or editing it; keep a backup and upload to the same path. Settings changed in the menu are saved by the port. Never overwrite a live title's configuration.
 

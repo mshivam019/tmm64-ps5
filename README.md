@@ -35,7 +35,7 @@ A native PS5 port of **2 Ship 2 Harkinian 5.0.1**, built on the PS5 OpenGL runti
 
 1. Install `PPSA99621.zip` from the release/ProsperoStore, or unpack the complete
    precompiled app folder for manual copying. No PS5 compilation is needed.
-2. Let [desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1) extract your supported ROM; close it and copy `mm.o2r`.
+2. Let [desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1) extract your supported ROM; close it and copy `mm.o2r`. On a Mac it is in a hidden folder: see [INSTALL.md](INSTALL.md#game-files-for-ppsa99621).
 3. With the PS5 game closed, put `mm.o2r` in the installed title's `assets/`
    folder. Use USB plus your console file manager, Wi-Fi FTP, Ethernet FTP or
    your preferred copy method. Choose your loader's location; M.2 is optional.

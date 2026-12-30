@@ -8,6 +8,13 @@ space at your chosen installation location. Keep your existing jailbreak/loader.
 
 Run [desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1) with your own supported ROM and let it finish extraction. Close it and copy **mm.o2r**. You do not need a PS5 SDK or to build the PS5 app.
 
+**Where to find mm.o2r:** on Windows it is next to the program. On a Mac it is in a
+folder macOS hides. In Finder choose **Go → Go to Folder…** and paste:
+
+```text
+~/Library/Application Support/com.2ship2harkinian.2s2h
+```
+
 Put them **inside the installed PPSA99621 folder**, at:
 
 ```text
