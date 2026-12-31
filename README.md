@@ -10,7 +10,7 @@ A native PS5 port of **2 Ship 2 Harkinian 5.0.1**, built on the PS5 OpenGL runti
 
 [Download the latest release](https://github.com/mshivam019/tmm64-ps5/releases/latest) · [Console setup](docs/CONSOLE-SETUP.md) · [Build from source](docs/BUILDING.md)
 
-[Release v1.1.0](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.0) includes the tested controller menu fixes and independent camera/HD toggles, enabled by default. Saved off choices are preserved; HD archives must be installed separately. See [settings](docs/SETTINGS.md) and [mod installation](docs/MODS.md).
+[Release v1.1.1](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.1) includes the tested controller menu fixes and independent camera/HD toggles, enabled by default. Saved off choices are preserved; HD archives must be installed separately. See [settings](docs/SETTINGS.md) and [mod installation](docs/MODS.md).
 
 ## Features
 
@@ -51,7 +51,7 @@ See [mods and controller prompts](docs/MODS.md) for optional texture packs and
 [building](docs/BUILDING.md) only if you want to compile the port yourself.
 
 **120 Hz:** the release is the `2160p120` build. It asks for 120 Hz output when the
-display supports it and otherwise stays at 60 Hz. New source builds fix interpolation at **60 FPS**. Full-game frame-rate performance and 120 Hz output remain unverified.
+display supports it and otherwise stays at 60 Hz. New source builds fix interpolation at **60 FPS**. Since v1.1.1 the title declares high-refresh support, without which the PS5 refused the 120 Hz output. Full-game frame-rate performance remains unverified.
 
 ROMs, ROM-derived game archives, saves and texture packs are not included.
 

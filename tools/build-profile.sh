@@ -20,7 +20,7 @@ export PS5_OPENGL_OUTPUT_SDK=$PS5SDK_ROOT/gl-$profile/sdk
 export PS5_SCANOUT_HEIGHT=$height PS5_SCANOUT_FPS=$fps
 bash "$REPO/tools/build-gl-driver.sh"
 export PS5_OPENGL_SDK=$PS5_OPENGL_OUTPUT_SDK
-export PS5_SDL2_BUILD=$PS5_OPENGL_ROOT/build/soh-sdl-$profile
+export PS5_SDL2_BUILD=$PS5_OPENGL_ROOT/build/2ship-sdl-$profile
 bash "$REPO/tools/build-sdl2.sh"
 export PS5_SDL2_PREFIX=$PS5_SDL2_BUILD/sdk
 

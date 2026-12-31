@@ -37,6 +37,29 @@ so keep your backup until you have checked the result.
 
 Deleting the game's data, or `download0.dat`, deletes these saves.
 
+## Gyro aiming
+
+Since v1.1.1 the port reads the DualSense's motion sensor, so you can aim by
+moving the controller in first person. It is off by default. To turn it on:
+
+1. Press the touchpad and open **Settings → Controls**, then the input editor.
+2. Under **Gyro**, press **+** (Add gyro device), then press any button on the
+   controller. Hold the controller still while you do this.
+3. Open **Enhancements → Camera** and turn on **Gyro Aiming**.
+
+Gyro sensitivity is in the input editor. The options to invert the axes are next
+to **Gyro Aiming**.
+
+## Anti-aliasing and internal resolution
+
+**Anti-aliasing (MSAA) is not available on PS5.** The graphics driver crashes on it,
+so the option is hidden and a value saved by an older version is ignored. If an
+older version crashes at every start after you changed it, update the app: your
+save is still there, and you don't need to delete anything.
+
+**Internal Resolution** changes the size the game is drawn at. A lower value can
+raise the frame rate; the menu and output resolution stay the same.
+
 ## Find the active configuration
 
 Settings → General displays the **Config folder**. The filename is `2ship2harkinian.json`:

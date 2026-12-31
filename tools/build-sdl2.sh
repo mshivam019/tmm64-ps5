@@ -18,9 +18,14 @@ fi
 if ! grep -q "sync_refresh_rate" integration/SDL2/SDL_ps5g19.c; then
     patch -p1 < "$REPO/patches/ps5-opengl-sdl2-refresh.patch"
 fi
-out=${PS5_SDL2_BUILD:-$PS5_OPENGL_ROOT/build/sdl2-native}
+out=${PS5_SDL2_BUILD:-$PS5_OPENGL_ROOT/build/sdl2-native-2ship}
 rm -rf "$out"
-python3 integration/SDL2/build.py native --sdl-source "$sdl" --sdk-prefix "$PS5_OPENGL_SDK" \
+# Read the DualSense's motion sensor. Kept out of the shared integration, in a copy of this title's own.
+lane=integration/SDL2-2ship
+rm -rf "$lane"
+cp -r integration/SDL2 "$lane"
+cat "$REPO/patches/sdl2-ps5-gyro.patch" >> "$lane/ps5-joystick.patch"
+python3 "$lane/build.py" native --sdl-source "$sdl" --sdk-prefix "$PS5_OPENGL_SDK" \
     --out "$out" --payload-sdk "$PS5_PAYLOAD_SDK" \
     --compiler-wrapper "$PS5_NATIVE_APP_TEMPLATE/tooling/prospero-clang18"
 ls "$out/sdk/lib/libSDL2.a"

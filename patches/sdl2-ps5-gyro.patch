@@ -1,0 +1,81 @@
+diff --git a/src/joystick/ps5/SDL_ps5joystick.c b/src/joystick/ps5/SDL_ps5joystick.c
+index 5d7969f..cfb9848 100644
+--- a/src/joystick/ps5/SDL_ps5joystick.c
++++ b/src/joystick/ps5/SDL_ps5joystick.c
+@@ -50,6 +50,7 @@ typedef struct PS5_PadContext
+     SDL_JoystickGUID global_id;
+     SDL_JoystickID instance_id;
+     PS5_PadData pad;
++    SDL_bool sensors_enabled;
+ } PS5_PadContext;
+ 
+ static PS5_PadContext pad_ctx[PS5_MAX_USERS];
+@@ -207,6 +208,11 @@ static void PS5_JoystickUpdate(SDL_Joystick *joystick)
+     /* Detection owns removal; never publish disconnected sample contents. */
+     if (!pad.connected) return;
+ 
++    if (ctx->sensors_enabled) {
++        const float turn[3] = { pad.gyro.x, pad.gyro.y, pad.gyro.z };
++        SDL_PrivateJoystickSensor(joystick, SDL_SENSOR_GYRO, pad.timestamp, turn, 3);
++    }
++
+     /* SDL deduplicates values; publish initial axes on every open, too. */
+     SDL_PrivateJoystickAxis(joystick, PS5_PAD_AXIS_LX, analog_map[pad.leftStick.x]);
+     SDL_PrivateJoystickAxis(joystick, PS5_PAD_AXIS_LY, analog_map[pad.leftStick.y]);
+@@ -346,6 +352,8 @@ static int PS5_JoystickOpen(SDL_Joystick *joystick, int device_index)
+     joystick->naxes = 6;
+     joystick->nhats = 1;
+     joystick->instance_id = ctx->instance_id;
++    ctx->sensors_enabled = SDL_FALSE;
++    SDL_PrivateJoystickAddSensor(joystick, SDL_SENSOR_GYRO, 250.0f);
+     return 0;
+ }
+ 
+@@ -457,7 +465,18 @@ PS5_JoystickSendEffect(SDL_Joystick *joystick, const void *data, int size)
+ static int
+ PS5_JoystickSetSensorsEnabled(SDL_Joystick *joystick, SDL_bool enabled)
+ {
+-    return SDL_Unsupported();
++    PS5_PadContext *ctx = PS5_JoystickGetPadContext(joystick);
++    int err;
++
++    if (!ctx) {
++        return SDL_SetError("PS5_JoystickSetSensorsEnabled: instance not connected");
++    }
++    err = scePadSetMotionSensorState(ctx->handle, enabled == SDL_TRUE);
++    if (err != 0) {
++        return SDL_SetError("scePadSetMotionSensorState: 0x%08x", err);
++    }
++    ctx->sensors_enabled = enabled;
++    return 0;
+ }
+ 
+ static const char *PS5_JoystickGetDevicePath(int index)
+diff --git a/src/joystick/ps5/SDL_ps5joystick.h b/src/joystick/ps5/SDL_ps5joystick.h
+index 294a266..16dcd1d 100644
+--- a/src/joystick/ps5/SDL_ps5joystick.h
++++ b/src/joystick/ps5/SDL_ps5joystick.h
+@@ -79,13 +79,13 @@ typedef struct PS5_PadData
+         float x;
+         float y;
+         float z;
+-    } vel;
++    } accel;
+     struct
+     {
+         float x;
+         float y;
+         float z;
+-    } acell;
++    } gyro; /* radians per second, at 0x28 */
+     PS5_PadTouchData touch;
+     uint8_t connected;
+     uint64_t timestamp;
+@@ -101,6 +101,7 @@ int scePadSetLightBar(int handle, const PS5_PadColor* color);
+ int scePadSetVibrationMode(int handle, int mode);
+ int scePadSetVibration(int handle, const PS5_PadVibration* vib);
+ int scePadClose(int handle);
++int scePadSetMotionSensorState(int handle, _Bool enable);
+ 
+ int sceUserServiceInitialize(void *);
+ int sceUserServiceGetLoginUserIdList(int userId[4]);
