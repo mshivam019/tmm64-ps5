@@ -16,6 +16,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -46,6 +47,15 @@ def replace_once(path, old, new):
     path.write_text(text.replace(old, new))
 
 
+def write_extractor_zip(path):
+    """What the app needs to make mm.o2r from the player's ROM. It holds no game data."""
+    assets = SOURCE / "mm/assets"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for file in sorted(p for name in ("extractor", "xml") for p in (assets / name).rglob("*") if p.is_file()):
+            info = zipfile.ZipInfo(f"assets/{file.relative_to(assets).as_posix()}")
+            archive.writestr(info, file.read_bytes(), zipfile.ZIP_DEFLATED, 9)
+
+
 def link_inputs():
     """Objects and libraries from the CMake link statement for the 2ship executable."""
     ninja = (BUILD / "build.ninja").read_text()
@@ -72,7 +82,7 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "build/mm-pkg")
     parser.add_argument("--heap-mib", type=int, default=2048,
                         help="app heap reserved from direct memory (default 2048)")
-    parser.add_argument("--without-game-assets", action="store_true", help="executable update; preserve installed assets")
+    parser.add_argument("--without-game-assets", action="store_true", help="leave out your own mm.o2r; the app makes it from a ROM")
     args = parser.parse_args()
     profile_path = GL_PREFIX / "share/soh-build-profile.json"
     profile = json.loads(profile_path.read_text()) if profile_path.exists() else None
@@ -131,7 +141,7 @@ def main():
     # Title metadata and launcher art.
     param = json.loads((GL_ROOT / "native-app/param.json").read_text())
     param.update(titleId=TITLE_ID, conceptId=TITLE_ID[4:], contentId=CONTENT_ID,
-                 downloadDataSize=1024, contentVersion="01.001.002")
+                 downloadDataSize=1024, contentVersion="01.002.000")
     if profile and profile["display_profile"]["fps"] == 120:
         param["attribute3"] = 0x80040  # high refresh; the system otherwise refuses the 120 Hz output
     language = param["localizedParameters"]["defaultLanguage"]
@@ -142,10 +152,13 @@ def main():
     # The template's home-screen preview sound is a test tone, not game audio.
     (out / "sce_sys/snd0.at9").unlink(missing_ok=True)
 
-    # Game data (read-only, /app0/assets on the console).
-    for name in (() if args.without_game_assets else ("mm.o2r", "2ship.o2r")):
-        shutil.copy2(SOURCE / name, out / "assets" / name)
+    # Data (/app0/assets on the console, possibly read-only).
+    shutil.copy2(SOURCE / "2ship.o2r", out / "assets/2ship.o2r")
+    with_game = not args.without_game_assets and (SOURCE / "mm.o2r").is_file()
+    if with_game:
+        shutil.copy2(SOURCE / "mm.o2r", out / "assets/mm.o2r")
     shutil.copy2(BUILD / "gamecontrollerdb.txt", out / "assets/gamecontrollerdb.txt")
+    write_extractor_zip(out / "assets/extractor.zip")
 
     replace_once(out / "tooling/native/sce_module_writer.cpp",
                  "write_u64(result.data, result.heap_size, std::numeric_limits<std::uint64_t>::max());",
@@ -197,7 +210,7 @@ def main():
     app = out / "dist" / TITLE_ID
     profile = dict(profile or {})
     profile.update({"controls_variant": "camera-controls" if (SOURCE / "mm/2s2h/Enhancements/Camera/PS5CameraProfile.h").exists() else "stock",
-                    "game_assets_included": not args.without_game_assets,
+                    "game_assets_included": with_game,
                     "eboot_sha256": hashlib.sha256((app / "eboot.bin").read_bytes()).hexdigest(),
                     "default_interpolation_fps": 60})
     if profile:

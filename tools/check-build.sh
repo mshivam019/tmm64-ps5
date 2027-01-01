@@ -67,6 +67,9 @@ d, title, concept, content = sys.argv[1:5]
 for name, size in (("mm.o2r", 1_200_000), ("2ship.o2r", 150_000)):
     with zipfile.ZipFile(os.path.join(d, "assets", name), "w", zipfile.ZIP_STORED) as z:
         z.writestr("blob", os.urandom(size))
+with zipfile.ZipFile(os.path.join(d, "assets/extractor.zip"), "w", zipfile.ZIP_STORED) as z:
+    for name in ("extractor/Config_N64_US.xml", "extractor/Config_GC_US.xml", "xml/N64_US/a.xml", "xml/GC_US/a.xml"):
+        z.writestr("assets/" + name, os.urandom(30_000))
 json.dump({"titleId": title, "conceptId": concept, "contentId": content,
            "localizedParameters": {"defaultLanguage": "en-US",
                                    "en-US": {"titleName": "2 Ship 2 Harkinian"}},
@@ -97,7 +100,9 @@ PY
     expect 0 "valid folder passes" "$work/good"
     local c
     c=$(case_dir); rm "$c/eboot.bin"; expect 1 "missing eboot.bin" "$c"
-    c=$(case_dir); rm "$c/assets/mm.o2r"; expect 1 "missing mm.o2r" "$c"
+    c=$(case_dir); rm "$c/assets/mm.o2r"; expect 0 "no mm.o2r yet" "$c"
+    c=$(case_dir); rm "$c/assets/extractor.zip"; expect 1 "missing extractor.zip" "$c"
+    c=$(case_dir); cp "$c/assets/2ship.o2r" "$c/assets/extractor.zip"; expect 1 "wrong extractor.zip" "$c"
     c=$(case_dir); rm "$c/assets/2ship.o2r"; expect 1 "missing 2ship.o2r" "$c"
     c=$(case_dir); head -c 1 "$work/good/eboot.bin" >"$c/eboot.bin"; expect 1 "1-byte eboot.bin" "$c"
     c=$(case_dir); printf 'XXXX' | dd of="$c/eboot.bin" conv=notrunc 2>/dev/null; expect 1 "wrong eboot.bin magic" "$c"
@@ -125,6 +130,8 @@ PYCHECKSUM
     expect 1 "release rejects private game archive" "$work/good" --release
     c=$(case_dir); mkdir -p "$c/assets/mods"; cp "$c/assets/2ship.o2r" "$c/assets/mods/HD.o2r"
     expect 1 "HD archive requires manifest" "$c"
+    mv "$c/assets/mods/HD.o2r" "$c/assets/mods/hd.o2r"; expect 0 "hd.o2r without a manifest" "$c"
+    mv "$c/assets/mods/hd.o2r" "$c/assets/mods/HD.o2r"
     echo HD.o2r >"$c/assets/mods/mods.txt"; expect 0 "indexed HD archive" "$c"
     echo missing.o2r >"$c/assets/mods/mods.txt"; expect 1 "missing indexed archive" "$c"
     echo ../2ship.o2r >"$c/assets/mods/mods.txt"; expect 1 "manifest path traversal" "$c"
@@ -248,6 +255,22 @@ PY
     fi
 }
 
+check_extractor() {
+    [ -f "$DIR/assets/extractor.zip" ] || return
+    if python3 - "$DIR/assets/extractor.zip" 2>/dev/null <<'PY'
+import sys, zipfile
+names = zipfile.ZipFile(sys.argv[1]).namelist()
+for version in ("N64_US", "GC_US"):
+    assert f"assets/extractor/Config_{version}.xml" in names
+    assert any(n.startswith(f"assets/xml/{version}/") for n in names)
+PY
+    then
+        OK+=("assets/extractor.zip has the converter's files")
+    else
+        FAIL+=("assets/extractor.zip lacks the converter's files")
+    fi
+}
+
 check_param() {
     local out rc
     out=$(python3 - "$DIR/sce_sys/param.json" "$TITLE_ID" "$CONCEPT_ID" "$CONTENT_ID" 2>&1 <<'PY'
@@ -290,10 +313,13 @@ check_file sce_module/libc.prx 100000 5414f5ee "sce_module/libc.prx"
 if [ "$UPDATE" = 0 ]; then
 if [ "$RELEASE" = 1 ]; then
     check_absent assets/mm.o2r
-else
+elif [ -e "$DIR/assets/mm.o2r" ]; then
     check_file assets/mm.o2r 1000000 504b0304 "assets/mm.o2r"
+else
+    WARN+=("no assets/mm.o2r; the app makes it from a ROM, assets/mm.z64")
 fi
 check_file assets/2ship.o2r 100000 504b0304 "assets/2ship.o2r"
+check_file assets/extractor.zip 100000 504b0304 "assets/extractor.zip"
 check_file assets/gamecontrollerdb.txt 1024 "" "assets/gamecontrollerdb.txt"
 check_file sce_sys/param.json 100 "" "sce_sys/param.json"
 check_file sce_sys/icon0.png 1024 89504e470d0a1a0a "sce_sys/icon0.png"
@@ -301,6 +327,8 @@ check_file sce_sys/pic0.dds 1024 44445320 "sce_sys/pic0.dds"
 check_file sce_sys/pic1.dds 1024 44445320 "sce_sys/pic1.dds"
 check_zip assets/mm.o2r
 check_zip assets/2ship.o2r
+check_zip assets/extractor.zip
+check_extractor
 check_param
 else
     WARN+=("executable update only; preserve installed game assets, metadata and saves")

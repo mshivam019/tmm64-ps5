@@ -455,7 +455,7 @@ index 01883c8b..dfdeb921 100644
  }
  
 diff --git a/src/ship/Context.cpp b/src/ship/Context.cpp
-index 361a1f75..45b2d2a2 100644
+index 361a1f75..13ab7218 100644
 --- a/src/ship/Context.cpp
 +++ b/src/ship/Context.cpp
 @@ -23,6 +23,11 @@
@@ -470,18 +470,30 @@ index 361a1f75..45b2d2a2 100644
  #ifdef __APPLE__
  #include "ship/utils/AppleFolderManager.h"
  #include <unistd.h>
-@@ -474,6 +479,10 @@ std::string Context::GetShortName() const {
+@@ -61,7 +66,10 @@ Context::~Context() {
+ #endif
+     GetConfig()->Save();
+     mConfig = nullptr;
+-    mLogger->flush();
++    // There's no logger yet if the player closes the game while it asks for a ROM
++    if (mLogger != nullptr) {
++        mLogger->flush();
++    }
+     mLogger = nullptr;
+ #ifndef _DEBUG
+     mLogThreadPool = nullptr;
+@@ -474,6 +482,10 @@ std::string Context::GetShortName() const {
  }
  
  std::string Context::GetAppBundlePath() {
 +#ifdef __PROSPERO__
-+    return "/app0/assets"; // read-only title folder holding soh.o2r / oot.o2r
++    return "/app0/assets"; // read-only title folder holding 2ship.o2r
 +#endif
 +
  #if defined(__ANDROID__)
      const char* externaldir = SDL_AndroidGetExternalStoragePath();
      if (externaldir != NULL) {
-@@ -537,6 +546,19 @@ std::string Context::GetAppBundlePath() {
+@@ -537,6 +549,19 @@ std::string Context::GetAppBundlePath() {
  }
  
  std::string Context::GetAppDirectoryPath(const std::string& appName) {
@@ -501,11 +513,15 @@ index 361a1f75..45b2d2a2 100644
  #if defined(__ANDROID__)
      const char* externaldir = SDL_AndroidGetExternalStoragePath();
      if (externaldir != NULL) {
-@@ -605,6 +627,10 @@ std::string Context::LocateFileAcrossAppDirs(const std::string& path, const std:
+@@ -605,6 +630,14 @@ std::string Context::LocateFileAcrossAppDirs(const std::string& path, const std:
      if (std::filesystem::exists(fpath)) {
          return fpath;
      }
 +#ifdef __PROSPERO__
++    // A game archive made from the player's ROM is here, because updating the app can empty its own folder
++    if (std::filesystem::exists("/download0/" + path)) {
++        return "/download0/" + path;
++    }
 +    // The title's working directory is not accessible; report the install path instead.
 +    return fpath;
 +#endif

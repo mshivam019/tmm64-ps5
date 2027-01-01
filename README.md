@@ -1,6 +1,6 @@
 # Majora’s Mask: PS5 native port
 
-**Installed from ProsperoStore?** [Use the game-specific setup](INSTALL.md#already-installed-from-prosperostore): choose your game files and an output location; it prepares and checks a ready-to-copy folder automatically. Download **PS5-Install-Helper-v1.2.0.zip** from this game's release. Python 3.9+ is required; game conversion/module preparation requirements are listed in the guide.
+**Setup:** copy your own US ROM to `PPSA99621/assets/mm.z64` and start the game. It converts the ROM by itself; no PC program is needed. See [Install](INSTALL.md).
 
 **[Start here: installation, USB/offline copying, Wi-Fi FTP and game-file locations](INSTALL.md).**
 M.2, Ethernet and PS5 Upload are optional. The guide also explains recovery after
@@ -17,17 +17,18 @@ A native PS5 port of **2 Ship 2 Harkinian 5.0.1**, built on the PS5 OpenGL runti
 - 3840 × 2160 output, with a 120 Hz display request and automatic 60 Hz fallback.
 - Fixed 60 FPS interpolation on PS5; display refresh is not a promise of game frame rate.
 - Matched OpenGL/SDL performance improvements from the Ocarina port.
+- Your own ROM is converted on the console at the first start (new in v1.2.0, tested on a PC only).
 - DualSense controls and gamepad menu navigation.
 - Widescreen HUD alignment by default, preserving existing custom HUD settings.
 - PS5 audio playback fix for valid notes incorrectly silenced by an N64 memory-address check.
 - Pause saving enabled by default, subject to the game’s safe-save restrictions.
-- Optional alternate/HD assets, including MM Reloaded.
+- Optional alternate/HD assets, including MM Reloaded. A pack named `hd.o2r` loads by itself.
 - Native title **PPSA99621**, tested on M.2 with kstuff and ShadowMountPlus; a loader-supported internal/USB location is also a deployment option. etaHEN is not required for this setup.
 
 ## Requirements
 
 - A homebrew-capable PS5 with compatible native folder-title support and a file-copy method (USB/file manager or FTP).
-- Your own supported Majora’s Mask ROM, extracted with official 2Ship 5.0.1 on your PC.
+- Your own Majora’s Mask ROM, US version (`.z64`, `.n64` or `.v64`).
 - About 200 MB of free space for the base title; about 3 GB extra for the optional MM Reloaded HD pack.
 - Python 3.9+ only if using the optional file helper. Manual USB/file-manager copying or your own FTP client does not need Python.
 
@@ -35,10 +36,11 @@ A native PS5 port of **2 Ship 2 Harkinian 5.0.1**, built on the PS5 OpenGL runti
 
 1. Install `PPSA99621.zip` from the release/ProsperoStore, or unpack the complete
    precompiled app folder for manual copying. No PS5 compilation is needed.
-2. Let [desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1) extract your supported ROM; close it and copy `mm.o2r`. On a Mac it is in a hidden folder: see [INSTALL.md](INSTALL.md#game-files-for-ppsa99621).
-3. With the PS5 game closed, put `mm.o2r` in the installed title's `assets/`
-   folder. Use USB plus your console file manager, Wi-Fi FTP, Ethernet FTP or
-   your preferred copy method. Choose your loader's location; M.2 is optional.
+2. Name your own ROM `mm.z64`.
+3. With the PS5 game closed, put it in the installed title's `assets/` folder. The
+   game converts it at the first start. Use USB plus your console file manager,
+   Wi-Fi FTP, Ethernet FTP or your preferred copy method. Choose your loader's
+   location; M.2 is optional.
 4. For a new manual installation, refresh/mount/register the whole title folder
    with your existing loader. Start the home-screen tile.
 
@@ -71,7 +73,7 @@ New source builds enable camera controls and HD textures / mods by default; save
 
 ## HD textures
 
-Follow the [HD texture/mod setup guide](docs/MODS.md) for the exact **2Ship O2R HD** download, extraction, `mods.txt`, FileZilla paths, enabling alternate assets and troubleshooting. Upload both the archive and its manifest; a texture archive alone is insufficient.
+Download the **2Ship O2R HD** pack described in [the HD texture guide](docs/MODS.md), extract its `.o2r` and copy it to `PPSA99621/assets/mods/`. This pack is found by itself, and so is any other one named `hd.o2r`. Several packs need a `mods.txt`; the guide explains it.
 
 ## Validation and known limits
 
@@ -85,7 +87,7 @@ Run `bash tools/check-build.sh --self-test` to test the validator, or `bash tool
 
 ## ROM used in this workspace
 
-The retained test ROM is **Majora’s Mask (USA), NTSC-U 1.0**, 33,554,432 bytes, SHA-1 `d6133ace5afaa0882cf214cf88daba39e266c078`. It matches the pinned upstream supported hashes. This identifies the local test input; it does not establish new camera/menu gameplay validation. Extract your own supported ROM with official 2Ship 5.0.1.
+The retained test ROM is **Majora’s Mask (USA), NTSC-U 1.0**, 33,554,432 bytes, SHA-1 `d6133ace5afaa0882cf214cf88daba39e266c078`. It matches the pinned upstream supported hashes. This identifies the local test input; it does not establish new camera/menu gameplay validation. Use your own ROM.
 
 ## Credits and license
 

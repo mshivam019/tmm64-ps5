@@ -8,7 +8,7 @@ describe the developer setup, not required hardware or transfer software.
 Use a homebrew-capable PS5 with kstuff, ShadowMountPlus and an active FTP server. This installation uses `/mnt/ext1` for M.2 storage. The `etaHEN/games` directory name is historical; loading etaHEN is not required for this setup.
 
 1. Extract the release for your computer’s operating system.
-2. Run official 2Ship 5.0.1 on your computer with your own supported ROM and finish its extraction. Close it, then copy the generated `mm.o2r` into `output/PPSA99621/assets/`.
+2. Copy your own US ROM to `output/PPSA99621/assets/mm.z64`. The game converts it at the first start.
 3. Close Majora’s Mask on the console. Start your FTP server and note its IP and port.
 4. Upload the complete `PPSA99621` directory with your FTP client, or use:
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 
 5. Register/mount the folder with ShadowMountPlus using your existing console workflow, then launch the game tile. The upload scripts transfer files; they do not remotely close games or launch the title.
 
-For updates, preserve your UserData and sandbox saves/configuration. See [settings and camera controls](SETTINGS.md) and [HD texture setup](MODS.md). Optional texture packs go in `assets/mods/`; list each archive’s filename in `assets/mods/mods.txt`. Restart after changing assets.
+For updates, preserve your UserData and sandbox saves/configuration. See [settings and camera controls](SETTINGS.md) and [HD texture setup](MODS.md). Optional texture packs go in `assets/mods/`; a single pack named `hd.o2r` is found by itself, others need their filename in `assets/mods/mods.txt`. Restart after changing assets.
 
 Pause with Options, then press Circle to open saving where permitted. Opening areas before Clock Town and certain gameplay states intentionally prohibit saving.
 

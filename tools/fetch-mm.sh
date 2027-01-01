@@ -27,4 +27,6 @@ apply_patch() {
 }
 apply_patch "$MM_SOURCE" "$REPO/patches/2ship2harkinian-ps5.patch"
 apply_patch "$MM_SOURCE/libultraship" "$REPO/patches/libultraship-ps5.patch"
+apply_patch "$MM_SOURCE/ZAPDTR" "$REPO/patches/zapdtr-ps5.patch"
+apply_patch "$MM_SOURCE/OTRExporter" "$REPO/patches/otrexporter-ps5.patch"
 echo "2 Ship 2 Harkinian ready at $MM_SOURCE"

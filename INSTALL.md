@@ -4,22 +4,40 @@
 You need a homebrew-capable PS5 with compatible native-title support and enough
 space at your chosen installation location. Keep your existing jailbreak/loader.
 
-## Game files for PPSA99621
+## Quick start
 
-Run [desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1) with your own supported ROM and let it finish extraction. Close it and copy **mm.o2r**. You do not need a PS5 SDK or to build the PS5 app.
+**No PC conversion is needed from v1.2.0 on.**
 
-**Where to find mm.o2r:** on Windows it is next to the program. On a Mac it is in a
-folder macOS hides. In Finder choose **Go → Go to Folder…** and paste:
+1. Name your own Majora's Mask ROM **mm.z64** (or `mm.n64`, `mm.v64`). It must be the US
+   version, from the Nintendo 64 or the GameCube. If it came as a ZIP, RAR or 7z file,
+   unpack it first.
+2. Copy it into the installed title folder:
 
-```text
-~/Library/Application Support/com.2ship2harkinian.2s2h
-```
+   ```text
+   PPSA99621/assets/mm.z64
+   ```
 
-Put them **inside the installed PPSA99621 folder**, at:
+3. Start the game. It converts the ROM once, shows the progress and then starts.
 
-```text
-PPSA99621/assets/mm.o2r
-```
+If a file can't be used, the game says why: still packed, incomplete, damaged, or another
+game or version.
+
+The converted game is kept in the title's own data (`/download0/mm.o2r`, about 35 MB),
+separate from the app folder. It stays after an update. After the first successful start
+you may delete the ROM; if you delete the title's data, the ROM is needed again.
+
+**Already have an `mm.o2r` made on a PC?** `PPSA99621/assets/mm.o2r` works as before and
+is used first. To make one, run
+[desktop 2Ship 5.0.1](https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1),
+let it finish extraction, close it and copy **mm.o2r**. On Windows it is next to the
+program. On a Mac choose **Go → Go to Folder…** in Finder and paste
+`~/Library/Application Support/com.2ship2harkinian.2s2h`.
+
+**HD textures:** put the unpacked pack in `PPSA99621/assets/mods/` and name it `hd.o2r`.
+See [HD textures](docs/MODS.md).
+
+The conversion was tested on a PC with the same code, with folder listing refused and a
+read-only app folder as on the console. It has not been run on a PS5 yet.
 
 ## Choose where to install
 
@@ -39,7 +57,9 @@ not every loader can run titles directly from every USB format or path.
 
 ## Already installed from ProsperoStore?
 
-**Easier optional setup:** download [PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/tmm64-ps5/releases/download/v1.1.2/PS5-Install-Helper-v1.2.0.zip), then:
+Copy your ROM as described above. That is all.
+
+**Optional setup on a computer, with an `mm.o2r` made on a PC:** download [PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/tmm64-ps5/releases/download/v1.1.2/PS5-Install-Helper-v1.2.0.zip), then:
 
 1. Open **Store-Setup-Windows.cmd** on Windows, or run `sh store-setup.sh` on Linux/macOS.
 2. Choose the game file/prepared folder described above, then an output location on your computer or USB drive.
@@ -185,8 +205,11 @@ another store update replaces the previous backup.
 
 ## If it does not start
 
-- **Missing game data:** check the exact relative path and avoid an extra nested
-  title folder. A store app contains no commercial game data.
+- **"Your game is needed":** the ROM isn't at `assets/mm.z64`. Check the name and avoid
+  an extra nested title folder. A store app contains no commercial game data.
+- **"Your game can't be used":** the message names what is wrong with the ROM.
+- **"The setup didn't work":** make some space free in the console's storage and start
+  the game again. An unfinished conversion is never used.
 - **Wrong revision/package:** use the supported revision and matching converter;
   renaming a compressed dump does not unpack it.
 - **FTP cannot connect:** check the IP/port displayed by the console server and

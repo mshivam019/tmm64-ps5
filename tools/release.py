@@ -24,7 +24,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     required = ['eboot.bin', 'sce_module/libc.prx', 'sce_sys/param.json',
                 'sce_sys/icon0.png', 'sce_sys/pic0.dds', 'sce_sys/pic1.dds',
-                'assets/2ship.o2r', 'assets/gamecontrollerdb.txt']
+                'assets/2ship.o2r', 'assets/extractor.zip', 'assets/gamecontrollerdb.txt']
     for name in required:
         if not (a.from_dir/name).is_file():
             p.error('Missing required file: '+name)
@@ -65,7 +65,7 @@ def main():
                     if file.is_file():z.write(file,file.relative_to(root))
             with zipfile.ZipFile(archive) as z:
                 assert z.testzip() is None
-                assert not any(Path(n).name == 'mm.o2r' or '/mods/' in n for n in z.namelist())
+                assert not any(Path(n).name == 'mm.o2r' or n.lower().endswith(('.z64', '.n64', '.v64')) or '/mods/' in n for n in z.namelist())
             digest = hashlib.sha256(archive.read_bytes()).hexdigest()
             archive.with_suffix(archive.suffix+'.sha256').write_text(f'{digest}  {archive.name}\n')
             print(archive)

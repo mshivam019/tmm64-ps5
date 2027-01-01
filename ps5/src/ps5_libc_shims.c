@@ -473,15 +473,6 @@ char* strcasestr(const char* haystack, const char* needle) {
     return NULL;
 }
 
-// SoH's in-game ROM extractor never runs on PS5 (pre-built .o2r files are shipped).
-int zapd_report(int argc, char** argv, void* extractCount, void* totalExtract) {
-    (void)argc;
-    (void)argv;
-    (void)extractCount;
-    (void)totalExtract;
-    return 0;
-}
-
 // ---- crash diagnostics -----------------------------------------------------
 // Print a backtrace to stderr (captured in ps5-opengl.log) so a native fault or an
 // uncaught exception can be symbolised against the packaged llvm-pie.elf. libc's

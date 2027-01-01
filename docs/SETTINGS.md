@@ -10,7 +10,7 @@ PS5 interpolation is fixed at **60 FPS**, shown in Settings → Graphics. There 
 
 ## Language support
 
-This pinned 2Ship 5.0.1 port supports NTSC-US assets and runs in **English**. It has no equivalent of SoH's Language selector. German and Spanish are not provided by these assets; changing a SoH language key in this title's JSON cannot add their text. A compatible translation mod would need separate testing. Do not replace `mm.o2r` with unsupported PAL assets.
+This pinned 2Ship 5.0.1 port supports NTSC-US assets and runs in **English**. It has no equivalent of SoH's Language selector. German and Spanish are not provided by these assets; changing a SoH language key in this title's JSON cannot add their text. A compatible translation mod would need separate testing. European ROMs are not supported.
 
 For Ocarina's English/German configuration, use the companion [SoH settings guide](https://github.com/mshivam019/oot64-ps5/blob/main/docs/SETTINGS.md).
 
@@ -79,7 +79,7 @@ The helper makes a backup and preserves unrelated settings/controller bindings. 
 
 ## Camera controls and HD defaults
 
-New PS5 source builds include both toggles, enabled by default. Open **Settings → Mod Menu** (in 2Ship, select **Popout Mod Menu Window**) and change **Right-stick camera controls** or **Enable HD textures / mods**. They work independently and saved off settings remain off after restarting. HD still requires the archive and `mods.txt`; see [MODS.md](MODS.md).
+New PS5 source builds include both toggles, enabled by default. Open **Settings → Mod Menu** (in 2Ship, select **Popout Mod Menu Window**) and change **Right-stick camera controls** or **Enable HD textures / mods**. They work independently and saved off settings remain off after restarting. HD still requires the archive; see [MODS.md](MODS.md).
 
 Camera mode uses right stick for Free Look and D-pad for C buttons. Cross=A, Circle=B and Options=Start retain their bindings. Turning camera mode off restores the controller bindings saved when it was enabled. Changes to other controller ports are preserved. An older camera build without that backup falls back to the standard right-stick C buttons and D-pad directions; keep a config backup if you previously customized those mappings.
 

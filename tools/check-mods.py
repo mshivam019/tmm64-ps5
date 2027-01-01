@@ -5,14 +5,38 @@ from pathlib import Path
 import zipfile
 
 
+# Found by the app without mods.txt
+KNOWN_PACKS = ("hd.o2r", "MM_Reloaded_v11.0.3_HD.o2r")
+
+
+def check_archive(archive):
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as z:
+            bad = z.testzip()
+            if bad:
+                raise ValueError(f"corrupt mod archive entry: {archive}: {bad}")
+    elif archive.suffix == ".otr":
+        with archive.open("rb") as stream:
+            header = stream.read(32)
+        if len(header) < 32 or header[:4] not in (b"MPQ\x1a", b"MPQ\x1b"):
+            raise ValueError(f"invalid OTR/MPQ archive header: {archive}")
+    else:
+        raise ValueError(f"invalid O2R ZIP archive: {archive}")
+
+
 def check_mods(title):
     bundled = title / "assets/mods/mods.txt"
     writable = title / "UserData/mods/mods.txt"
     manifest = writable if writable.is_file() else bundled
     if not manifest.is_file():
+        for name in KNOWN_PACKS:
+            for folder in (writable.parent, bundled.parent):
+                if (folder / name).is_file():
+                    check_archive(folder / name)
+                    return f"HD pack {folder / name} verified (ZIP CRC)"
         for folder in (bundled.parent, writable.parent):
             if folder.is_dir() and any(p.is_file() and p.suffix.lower() in (".o2r", ".otr") for p in folder.rglob("*")):
-                raise ValueError(f"mod archives in {folder} require mods.txt")
+                raise ValueError(f"mod archives in {folder} require mods.txt, or the name hd.o2r")
         return "no optional mods installed"
     names = set()
     count = 0
@@ -29,18 +53,7 @@ def check_mods(title):
         if archive.stem in names:
             raise ValueError(f"duplicate mod name: {archive.stem}")
         names.add(archive.stem)
-        if zipfile.is_zipfile(archive):
-            with zipfile.ZipFile(archive) as z:
-                bad = z.testzip()
-                if bad:
-                    raise ValueError(f"corrupt mod archive entry: {archive}: {bad}")
-        elif archive.suffix == ".otr":
-            with archive.open("rb") as stream:
-                header = stream.read(32)
-            if len(header) < 32 or header[:4] not in (b"MPQ\x1a", b"MPQ\x1b"):
-                raise ValueError(f"invalid OTR/MPQ archive header: {archive}")
-        else:
-            raise ValueError(f"invalid O2R ZIP archive: {archive}")
+        check_archive(archive)
         count += 1
     suffix = "; UserData manifest overrides bundled mods" if manifest == writable and bundled.is_file() else ""
     return f"{count} mod archive path(s) verified (ZIP CRC / MPQ header) using {manifest}{suffix}"
