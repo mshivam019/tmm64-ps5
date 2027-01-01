@@ -10,7 +10,7 @@ A native PS5 port of **2 Ship 2 Harkinian 5.0.1**, built on the PS5 OpenGL runti
 
 [Download the latest release](https://github.com/mshivam019/tmm64-ps5/releases/latest) · [Console setup](docs/CONSOLE-SETUP.md) · [Build from source](docs/BUILDING.md)
 
-[Release v1.1.2](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.2) includes the tested controller menu fixes and independent camera/HD toggles, enabled by default. Saved off choices are preserved; HD archives must be installed separately. See [settings](docs/SETTINGS.md) and [mod installation](docs/MODS.md).
+[Release v1.2.0](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.2.0) includes the tested controller menu fixes and independent camera/HD toggles, enabled by default. Saved off choices are preserved; HD archives must be installed separately. See [settings](docs/SETTINGS.md) and [mod installation](docs/MODS.md).
 
 ## Features
 
